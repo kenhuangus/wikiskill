@@ -7,7 +7,7 @@
     },
     {
       "role": "user",
-      "content": "Convert 15.0 kilograms to pounds. The conversion factor is 2.20462. Report the numeric value rounded to exactly 2 decimal places. (reference: expected=33.07)"
+      "content": "Convert 15.0 kilograms to pounds. The conversion factor is 2.20462. Report the numeric value rounded to exactly 2 decimal places."
     },
     {
       "role": "assistant",

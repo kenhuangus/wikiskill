@@ -7,7 +7,7 @@
     },
     {
       "role": "user",
-      "content": "Convert 3.0 pounds to kilograms. The conversion factor is 0.453592. Report the numeric value rounded to exactly 2 decimal places. (reference: expected=1.36)"
+      "content": "Convert 3.0 pounds to kilograms. The conversion factor is 0.453592. Report the numeric value rounded to exactly 2 decimal places."
     },
     {
       "role": "assistant",

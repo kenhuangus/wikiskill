@@ -7,7 +7,7 @@
     },
     {
       "role": "user",
-      "content": "Convert 7.6667 inches to centimeters. The conversion factor is 2.54. Report the numeric value rounded to exactly 2 decimal places. (reference: expected=19.47)"
+      "content": "Convert 7.6667 inches to centimeters. The conversion factor is 2.54. Report the numeric value rounded to exactly 2 decimal places."
     },
     {
       "role": "assistant",
