@@ -7,7 +7,7 @@
     },
     {
       "role": "user",
-      "content": "Convert 10.0 gallons to liters. The conversion factor is 3.78541. Report the numeric value rounded to exactly 2 decimal places. (reference: expected=37.85)"
+      "content": "Convert 10.0 gallons to liters. The conversion factor is 3.78541. Report the numeric value rounded to exactly 2 decimal places."
     },
     {
       "role": "assistant",

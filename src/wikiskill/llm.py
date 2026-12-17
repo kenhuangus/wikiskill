@@ -125,13 +125,15 @@ class MockLLM:
         })
 
     def _inference(self, blob: str) -> str:
-        # Demo tasks embed their correct answer as "expected=...". With the evolved
-        # skill injected, the mock agent answers exactly; without it, it truncates
-        # decimals (a systematic, deterministic "model weakness").
-        m = re.search(r"expected=([-\d.]+)", blob)
-        if not m:
+        # Demo tasks give the value and the conversion factor in the prompt, never
+        # the answer. The mock solves them: with the evolved skill injected it
+        # answers exactly; without it, it truncates decimals (a systematic,
+        # deterministic "model weakness").
+        mv = re.search(r"Convert (-?\d+(?:\.\d+)?) ", blob)
+        mf = re.search(r"conversion factor is (-?\d+(?:\.\d+)?)", blob)
+        if not (mv and mf):
             return "ANSWER: 0"
-        val = m.group(1)
+        val = f"{round(float(mv.group(1)) * float(mf.group(1)), 2)}"
         if "round only the final result" in blob.lower():
             return f"ANSWER: {val}"
         whole, _, frac = val.partition(".")

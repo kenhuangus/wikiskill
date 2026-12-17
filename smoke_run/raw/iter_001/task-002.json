@@ -7,7 +7,7 @@
     },
     {
       "role": "user",
-      "content": "Convert 5.6667 kilometers to miles. The conversion factor is 0.621371. Report the numeric value rounded to exactly 2 decimal places. (reference: expected=3.52)"
+      "content": "Convert 5.6667 kilometers to miles. The conversion factor is 0.621371. Report the numeric value rounded to exactly 2 decimal places."
     },
     {
       "role": "assistant",

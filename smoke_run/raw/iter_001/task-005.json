@@ -7,7 +7,7 @@
     },
     {
       "role": "user",
-      "content": "Convert 12.6667 miles to kilometers. The conversion factor is 1.609344. Report the numeric value rounded to exactly 2 decimal places. (reference: expected=20.39)"
+      "content": "Convert 12.6667 miles to kilometers. The conversion factor is 1.609344. Report the numeric value rounded to exactly 2 decimal places."
     },
     {
       "role": "assistant",

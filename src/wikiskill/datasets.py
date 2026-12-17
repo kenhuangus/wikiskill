@@ -69,8 +69,13 @@ def _demo_tools() -> List[ToolSpec]:
 def make_demo_dataset(seed: int = 0) -> Dataset:
     """Synthetic unit-conversion dataset (deterministic).
 
-    Tasks embed `expected=<answer>`; the MockLLM truncates decimals without the
-    evolved skill and answers exactly with it — so gating has real signal.
+    The prompt `x` carries only the problem (value and conversion factor), never
+    the gold answer `y`. The MockLLM solves it from the prompt: without the
+    evolved skill it truncates decimals, with it it answers exactly, so gating
+    still has real signal.
+
+    WARNING: this dataset only exercises the pipeline end to end. Do not use it
+    to evaluate a real model's capability.
     """
     conversions = [
         ("kilometers to miles", 0.621371, "miles"),
@@ -90,8 +95,7 @@ def make_demo_dataset(seed: int = 0) -> Dataset:
             answer = round(value * factor, 2)
             x = (f"Convert {value} {name.split(' to ')[0]} to {unit}. "
                  f"The conversion factor is {factor}. "
-                 f"Report the numeric value rounded to exactly 2 decimal places. "
-                 f"(reference: expected={answer})")
+                 f"Report the numeric value rounded to exactly 2 decimal places.")
             tasks.append(Task(id=f"task-{n:03d}", x=x, y=f"{answer}", meta={"unit": unit}))
     return Dataset(train=tasks[:5], val=tasks[5:8], test=tasks[8:], name="demo-unitconv")
 

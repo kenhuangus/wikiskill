@@ -7,7 +7,7 @@
     },
     {
       "role": "user",
-      "content": "Convert 8.0 kilometers to miles. The conversion factor is 0.621371. Report the numeric value rounded to exactly 2 decimal places. (reference: expected=4.97)"
+      "content": "Convert 8.0 kilometers to miles. The conversion factor is 0.621371. Report the numeric value rounded to exactly 2 decimal places."
     },
     {
       "role": "assistant",
